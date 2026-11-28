@@ -1,8 +1,7 @@
 # Use cases by Umm-e-Sulaim (UC-05 and UC-06)
 
 Layout copied from section 1 of USE_CASES.md. Message texts come from the app source and are
-checked by the Playwright tests (tests/team/usecases/test_uc05_uc06.py). Fill the
-`<TB-FR-xx>` ids from TEST_BASIS.md before merging.
+checked by the Playwright tests (tests/team/usecases/test_uc05_uc06.py). References below use the team test basis.
 
 ### UC-05 Reserve a book and have it issued as a loan
 
@@ -13,8 +12,8 @@ checked by the Playwright tests (tests/team/usecases/test_uc05_uc06.py). Fill th
 | Goal | The reader holds a copy, then collects it and starts a loan |
 | Trigger | A reader wants a book and reserves it before coming to the desk |
 | Entry point | The book's page, button **Reserve for N Hours** (`/book/<id>/`); then **Reservation Desk** (`/order/reservations/desk/`) |
-| Requirements | `<TB-FR-xx>` (reserve, issue, loan period) |
-| Business rules | BR1 (1 to 30 days), BR2 (a copy is available), BR3 (overdue), BR5 (already reserved or on loan) |
+| Requirements | Related lending requirements: TB-FR-01 (loan creation and duration), TB-FR-02 (availability), TB-FR-03 (overdue reader). Reservation, cancellation, and issuance have no assigned team requirement IDs. The current team test basis excludes reservations from the core workflows, so UC-05 is recorded as supplementary coverage pending a scope decision. |
+| Business rules | BR1 (1 to 30 days), BR2 (a copy is available), BR3 (overdue), BR5 (same book already on open loan). Duplicate reservations and duplicate issuance are separate reservation checks. |
 | Test data | Reader Bob Williams; a book created by the test's own set-up with a unique name (QA-xxxxxxxx) and 5 copies |
 
 **Preconditions**
@@ -72,7 +71,7 @@ checked by the Playwright tests (tests/team/usecases/test_uc05_uc06.py). Fill th
 | Goal | Fix a loan's planned return time, or its returned time, after it was recorded |
 | Trigger | A date was recorded wrongly, or a return was recorded by mistake |
 | Entry point | **Edit** on a loan in **All Orders**, `/order/update/<id>/` |
-| Requirements | `<TB-FR-xx>` (correct a loan, return, reopen) |
+| Requirements | TB-FR-07 (availability after return). BR4 covers the reopen transition. TB-FR-06 describes the separate confirmation workflow, and TB-FR-10 describes lending and return access. The Edit screen, due-date correction, and Edit access have no assigned team requirement IDs. |
 | Business rules | BR2 (a copy is available), BR4 (state change: open to returned, returned to open) |
 | Test data | Reader Bob Williams; books created by the test's own set-up (unique QA-xxxxxxxx names) |
 
