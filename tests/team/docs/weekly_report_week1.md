@@ -4,13 +4,15 @@ Author: Umm-e-Sulaim Rana (24i-3062) | Project: SQE Final Project (Django Librar
 ## 1. Plan vs actual
 | Planned this week (test plan phases 1-3) | Done? | Hours planned | Hours actual | Variance |
 |---|---|---|---|---|
-| Read code, write test basis | Yes | 4.2 | (fill in) | |
-| OpenAPI spec | Yes | 3.2 | (fill in) | |
-| Generator + regeneration demo | Yes | 5.3 | (fill in) | |
-| API tests (generated + rule + status-code tests) | Yes, 93 tests | 10.3 | (fill in) | |
-| Coverage report | Yes, 100% | 3.2 | (fill in) | |
-| Defect log | Yes, 6 defects (#9-#14) | 5.2 | (fill in) | |
-| Own use cases + Playwright (UC-05, UC-06) | Yes | 6.3 | (fill in) | |
+| Read code, write test basis | Yes | 4.2 | Not recorded | Not calculated |
+| OpenAPI spec | Yes | 3.2 | Not recorded | Not calculated |
+| Generator + regeneration demo | Yes | 5.3 | Not recorded | Not calculated |
+| API tests (generated + rule + status-code tests) | Yes, 93 tests | 10.3 | Not recorded | Not calculated |
+| Coverage report | Yes, 100% | 3.2 | Not recorded | Not calculated |
+| Defect log | Yes, 6 defects (#9-#14) | 5.2 | Not recorded | Not calculated |
+| Own use cases + Playwright (UC-05, UC-06) | Yes | 6.3 | Not recorded | Not calculated |
+
+The project chat provides dated activity for the API test drafts and local setup. Session durations were not recorded, so no variance was calculated.
 
 ## 2. GQM metrics (run `python gqm_metrics.py --executed 93 --passed 87`)
 | Question | Metric | Value this week | Last week | Target | Reading in context |
