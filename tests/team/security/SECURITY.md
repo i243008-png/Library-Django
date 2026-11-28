@@ -66,9 +66,15 @@ Evidence: `tests/team/evidence/security/security-headers.json`.
 
 ## 4. Dependency audit (pip-audit)
 
-`<fill: pip-audit version, date, command, and the result: "No known vulnerabilities found" or a table
-of package, version, advisory id, fixed version, severity, and the risk for this app. Evidence:
-tests/team/evidence/security/pip-audit.txt and pip-audit.json>`
+## 4. Dependency audit (pip-audit)
+
+pip-audit 2.10.1, run on 2026-11-28 from the repository root against the app's `requirements.txt` (52 pinned lines, 53 packages audited including their dependencies):
+
+    pip-audit -r requirements.txt -f json -o tests\team\evidence\security\pip-audit.json
+
+Result: no known vulnerabilities found (53 packages audited, 0 vulnerabilities). Limits: Python packages only, against the advisories known on the run date. The Docker image's system packages and the Tailwind script that the pages load from a CDN were not audited.
+
+Evidence: `tests/team/evidence/security/pip-audit.txt` and `pip-audit.json`.
 
 ## 5. Dynamic scan (OWASP ZAP)
 
