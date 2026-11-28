@@ -12,3 +12,15 @@ Rule: tool, purpose, output, what I checked or changed. Keep the prompts (paste 
 
 ## Example of an output I changed or rejected (the viva asks for one)
 (Write one real example here after you run the tests - e.g. "the test expected X, the app really returns Y, so I changed the assertion".)
+
+## Codex-assisted final review
+
+| Tool | Purpose | Output | Verification and changes | Status |
+|---|---|---|---|---|
+| OpenAI Codex | Verify local work and the team PR | Identified commit ab953a5 and PR #18 | Codex compared local Git history, the remote branch, and the snapshot. Umm-e-Sulaim used GitHub to open the PR and PowerShell to commit the documentation updates. | Verified in Git |
+| OpenAI Codex | Align use cases, plan, and traceability | Updated the UC-05/UC-06 specification, test plan, and traceability table | Codex compared the IDs and rules against the team test basis. The documentation now identifies the reservation flow as supplementary and records partial coverage where relevant. Umm-e-Sulaim ran the document diffs before committing. | Verified against the saved team test basis |
+| OpenAI Codex | Verify browser tests and summarize saved API evidence | Ran UC-05/UC-06 in Chromium and inspected the saved reports | Codex observed 15 passes and one pytest warning on the current local data. The baseline check had failed three checks before that run. API totals are from the saved report. | Browser run completed; saved API report inspected |
+
+Correction made during this review: the earlier use-case draft grouped duplicate reservations and duplicate loans under BR5. The shared test basis defines BR5 as duplicate open loans for the same book. The revised use-case document treats duplicate reservations and repeat issuance as separate checks.
+
+Prompt record: retain the referenced Django Library Assignment chat and this Codex chat. The earlier Claude rows above are pending personal verification. This section records the work carried out or observed during the Codex review.
