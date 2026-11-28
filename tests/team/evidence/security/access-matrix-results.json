@@ -1,0 +1,421 @@
+{
+  "run": "2026-11-28T17:51:32.093Z",
+  "results": [
+    {
+      "role": "anonymous",
+      "request": "GET /order/lend/",
+      "expected": 302,
+      "actual": 302,
+      "ok": true,
+      "note": "redirects to /authentication/login/?next=/order/lend/"
+    },
+    {
+      "role": "anonymous",
+      "request": "GET /order/all/",
+      "expected": 302,
+      "actual": 302,
+      "ok": true,
+      "note": "redirects to /authentication/login/?next=/order/all/"
+    },
+    {
+      "role": "anonymous",
+      "request": "GET /order/my/",
+      "expected": 302,
+      "actual": 302,
+      "ok": true,
+      "note": "redirects to /authentication/login/?next=/order/my/"
+    },
+    {
+      "role": "anonymous",
+      "request": "GET /order/close/{id}/",
+      "expected": 302,
+      "actual": 302,
+      "ok": true,
+      "note": "redirects to /authentication/login/?next=/order/close/2/"
+    },
+    {
+      "role": "anonymous",
+      "request": "GET /order/update/{id}/",
+      "expected": 302,
+      "actual": 302,
+      "ok": true,
+      "note": "redirects to /authentication/login/?next=/order/update/2/"
+    },
+    {
+      "role": "anonymous",
+      "request": "GET /order/reservations/desk/",
+      "expected": 302,
+      "actual": 302,
+      "ok": true,
+      "note": "redirects to /authentication/login/?next=/order/reservations/desk/"
+    },
+    {
+      "role": "anonymous",
+      "request": "GET /book/",
+      "expected": 302,
+      "actual": 302,
+      "ok": true,
+      "note": "redirects to /authentication/login/?next=/book/"
+    },
+    {
+      "role": "anonymous",
+      "request": "GET /api/v1/order/",
+      "expected": 401,
+      "actual": 401,
+      "ok": true,
+      "note": ""
+    },
+    {
+      "role": "anonymous",
+      "request": "POST /api/v1/order/ (empty body)",
+      "expected": 401,
+      "actual": 401,
+      "ok": true,
+      "note": ""
+    },
+    {
+      "role": "anonymous",
+      "request": "PATCH /api/v1/order/{missing id}/",
+      "expected": 401,
+      "actual": 401,
+      "ok": true,
+      "note": ""
+    },
+    {
+      "role": "anonymous",
+      "request": "DELETE /api/v1/order/{missing id}/",
+      "expected": 401,
+      "actual": 401,
+      "ok": true,
+      "note": ""
+    },
+    {
+      "role": "anonymous",
+      "request": "GET /api/v1/order/{own loan}/",
+      "expected": 401,
+      "actual": 401,
+      "ok": true,
+      "note": ""
+    },
+    {
+      "role": "anonymous",
+      "request": "GET /api/v1/order/{another reader's loan}/",
+      "expected": 401,
+      "actual": 401,
+      "ok": true,
+      "note": ""
+    },
+    {
+      "role": "anonymous",
+      "request": "GET /api/v1/user/",
+      "expected": 401,
+      "actual": 401,
+      "ok": true,
+      "note": ""
+    },
+    {
+      "role": "anonymous",
+      "request": "GET /api/v1/book/",
+      "expected": 401,
+      "actual": 401,
+      "ok": true,
+      "note": ""
+    },
+    {
+      "role": "anonymous",
+      "request": "POST /api/v1/book/ (empty body)",
+      "expected": 401,
+      "actual": 401,
+      "ok": true,
+      "note": ""
+    },
+    {
+      "role": "anonymous",
+      "request": "GET /api/v1/version/",
+      "expected": 200,
+      "actual": 200,
+      "ok": true,
+      "note": ""
+    },
+    {
+      "role": "reader",
+      "request": "GET /order/lend/",
+      "expected": 404,
+      "actual": 404,
+      "ok": true,
+      "note": ""
+    },
+    {
+      "role": "reader",
+      "request": "GET /order/all/",
+      "expected": 404,
+      "actual": 404,
+      "ok": true,
+      "note": ""
+    },
+    {
+      "role": "reader",
+      "request": "GET /order/my/",
+      "expected": 200,
+      "actual": 200,
+      "ok": true,
+      "note": ""
+    },
+    {
+      "role": "reader",
+      "request": "GET /order/close/{id}/",
+      "expected": 404,
+      "actual": 404,
+      "ok": true,
+      "note": ""
+    },
+    {
+      "role": "reader",
+      "request": "GET /order/update/{id}/",
+      "expected": 404,
+      "actual": 404,
+      "ok": true,
+      "note": ""
+    },
+    {
+      "role": "reader",
+      "request": "GET /order/reservations/desk/",
+      "expected": 404,
+      "actual": 404,
+      "ok": true,
+      "note": ""
+    },
+    {
+      "role": "reader",
+      "request": "GET /book/",
+      "expected": 200,
+      "actual": 200,
+      "ok": true,
+      "note": ""
+    },
+    {
+      "role": "reader",
+      "request": "GET /api/v1/order/",
+      "expected": 200,
+      "actual": 200,
+      "ok": true,
+      "note": ""
+    },
+    {
+      "role": "reader",
+      "request": "POST /api/v1/order/ (empty body)",
+      "expected": 403,
+      "actual": 403,
+      "ok": true,
+      "note": ""
+    },
+    {
+      "role": "reader",
+      "request": "PATCH /api/v1/order/{missing id}/",
+      "expected": 403,
+      "actual": 403,
+      "ok": true,
+      "note": ""
+    },
+    {
+      "role": "reader",
+      "request": "DELETE /api/v1/order/{missing id}/",
+      "expected": 403,
+      "actual": 403,
+      "ok": true,
+      "note": ""
+    },
+    {
+      "role": "reader",
+      "request": "GET /api/v1/order/{own loan}/",
+      "expected": 200,
+      "actual": 200,
+      "ok": true,
+      "note": ""
+    },
+    {
+      "role": "reader",
+      "request": "GET /api/v1/order/{another reader's loan}/",
+      "expected": 404,
+      "actual": 404,
+      "ok": true,
+      "note": ""
+    },
+    {
+      "role": "reader",
+      "request": "GET /api/v1/user/",
+      "expected": 403,
+      "actual": 403,
+      "ok": true,
+      "note": ""
+    },
+    {
+      "role": "reader",
+      "request": "GET /api/v1/book/",
+      "expected": 200,
+      "actual": 200,
+      "ok": true,
+      "note": ""
+    },
+    {
+      "role": "reader",
+      "request": "POST /api/v1/book/ (empty body)",
+      "expected": 403,
+      "actual": 403,
+      "ok": true,
+      "note": ""
+    },
+    {
+      "role": "reader",
+      "request": "GET /api/v1/version/",
+      "expected": 200,
+      "actual": 200,
+      "ok": true,
+      "note": ""
+    },
+    {
+      "role": "librarian",
+      "request": "GET /order/lend/",
+      "expected": 200,
+      "actual": 200,
+      "ok": true,
+      "note": ""
+    },
+    {
+      "role": "librarian",
+      "request": "GET /order/all/",
+      "expected": 200,
+      "actual": 200,
+      "ok": true,
+      "note": ""
+    },
+    {
+      "role": "librarian",
+      "request": "GET /order/my/",
+      "expected": 200,
+      "actual": 200,
+      "ok": true,
+      "note": ""
+    },
+    {
+      "role": "librarian",
+      "request": "GET /order/close/{id}/",
+      "expected": 200,
+      "actual": 200,
+      "ok": true,
+      "note": ""
+    },
+    {
+      "role": "librarian",
+      "request": "GET /order/update/{id}/",
+      "expected": 200,
+      "actual": 200,
+      "ok": true,
+      "note": ""
+    },
+    {
+      "role": "librarian",
+      "request": "GET /order/reservations/desk/",
+      "expected": 200,
+      "actual": 200,
+      "ok": true,
+      "note": ""
+    },
+    {
+      "role": "librarian",
+      "request": "GET /book/",
+      "expected": 200,
+      "actual": 200,
+      "ok": true,
+      "note": ""
+    },
+    {
+      "role": "librarian",
+      "request": "GET /api/v1/order/",
+      "expected": 200,
+      "actual": 200,
+      "ok": true,
+      "note": ""
+    },
+    {
+      "role": "librarian",
+      "request": "POST /api/v1/order/ (empty body)",
+      "expected": 400,
+      "actual": 400,
+      "ok": true,
+      "note": ""
+    },
+    {
+      "role": "librarian",
+      "request": "PATCH /api/v1/order/{missing id}/",
+      "expected": 404,
+      "actual": 404,
+      "ok": true,
+      "note": ""
+    },
+    {
+      "role": "librarian",
+      "request": "DELETE /api/v1/order/{missing id}/",
+      "expected": 404,
+      "actual": 404,
+      "ok": true,
+      "note": ""
+    },
+    {
+      "role": "librarian",
+      "request": "GET /api/v1/order/{own loan}/",
+      "expected": 200,
+      "actual": 200,
+      "ok": true,
+      "note": ""
+    },
+    {
+      "role": "librarian",
+      "request": "GET /api/v1/order/{another reader's loan}/",
+      "expected": 200,
+      "actual": 200,
+      "ok": true,
+      "note": ""
+    },
+    {
+      "role": "librarian",
+      "request": "GET /api/v1/user/",
+      "expected": 200,
+      "actual": 200,
+      "ok": true,
+      "note": ""
+    },
+    {
+      "role": "librarian",
+      "request": "GET /api/v1/book/",
+      "expected": 200,
+      "actual": 200,
+      "ok": true,
+      "note": ""
+    },
+    {
+      "role": "librarian",
+      "request": "POST /api/v1/book/ (empty body)",
+      "expected": 400,
+      "actual": 400,
+      "ok": true,
+      "note": ""
+    },
+    {
+      "role": "librarian",
+      "request": "GET /api/v1/version/",
+      "expected": 200,
+      "actual": 200,
+      "ok": true,
+      "note": ""
+    },
+    {
+      "role": "librarian",
+      "request": "POST /api/v1/order/ without CSRF token",
+      "expected": 403,
+      "actual": 403,
+      "ok": true,
+      "note": ""
+    }
+  ]
+}

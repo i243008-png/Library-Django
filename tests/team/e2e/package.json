@@ -6,7 +6,7 @@
   "scripts": {
     "reset": "powershell -ExecutionPolicy Bypass -File ../baseline/reset.ps1",
     "test": "playwright test --project=e2e",
-    "a11y": "playwright test --project=a11y",
+    "a11y": "playwright test --project=a11y", "security": "playwright test --project=security",
     "report": "playwright show-report"
   },
   "devDependencies": {

@@ -19,5 +19,6 @@ export default defineConfig({
   projects: [
     { name: 'e2e', testMatch: /uc\d+-.*\.spec\.ts/ },
     { name: 'a11y', testMatch: /(a11y|reflow)\.spec\.ts/ },
+    { name: 'security', testMatch: /security-.*\.spec\.ts/ },
   ],
 });
