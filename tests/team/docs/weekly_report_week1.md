@@ -4,15 +4,15 @@ Author: Umm-e-Sulaim Rana (24i-3062) | Project: SQE Final Project (Django Librar
 ## 1. Plan vs actual
 | Planned this week (test plan phases 1-3) | Done? | Hours planned | Hours actual | Variance |
 |---|---|---|---|---|
-| Read code, write test basis | Yes | 4.2 | Not recorded | Not calculated |
-| OpenAPI spec | Yes | 3.2 | Not recorded | Not calculated |
-| Generator + regeneration demo | Yes | 5.3 | Not recorded | Not calculated |
-| API tests (generated + rule + status-code tests) | Yes, 93 tests | 10.3 | Not recorded | Not calculated |
-| Coverage report | Yes, 100% | 3.2 | Not recorded | Not calculated |
-| Defect log | Yes, 6 defects (#9-#14) | 5.2 | Not recorded | Not calculated |
-| Own use cases + Playwright (UC-05, UC-06) | Yes | 6.3 | Not recorded | Not calculated |
+| Read code, write test basis | Yes | 4.2 | — | — |
+| OpenAPI spec | Yes | 3.2 | — | — |
+| Generator + regeneration demo | Yes | 5.3 | — | — |
+| API tests (generated + rule + status-code tests) | Yes, 93 tests | 10.3 | — | — |
+| Coverage report | Yes, 100% | 3.2 | — | — |
+| Defect log | Yes, 6 defects (#9-#14) | 5.2 | — | — |
+| Own use cases + Playwright (UC-05, UC-06) | Yes | 6.3 | — | — |
 
-The project chat provides dated activity for the API test drafts and local setup. Session durations were not recorded, so no variance was calculated.
+The project chat provides dated activity for the API test drafts and local setup. Retrospective effort reported by Umm-e-Sulaim: Wednesday 5 hours, Thursday 4–5 hours, Friday 4–5 hours, and Sunday 2–3 hours. Total reported effort: 15–18 hours, which is 26.8–29.8 hours below the 44.8-hour plan. These recollections are by day. This is a project total. The Week 1 table retains its original planned hours.
 
 ## 2. GQM metrics (run `python gqm_metrics.py --executed 93 --passed 87`)
 | Question | Metric | Value this week | Last week | Target | Reading in context |

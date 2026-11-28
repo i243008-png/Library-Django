@@ -87,18 +87,18 @@ PR1 Group members' schedules clash with deadlines (L3 x I4). PR2 Docker/PostgreS
 ## 11. Estimation (three-point: E = (O + 4M + P) / 6, hours)
 | Area | O | M | P | E | Actual hours |
 |---|---|---|---|---|---|
-| Read code and write test basis | 2 | 4 | 7 | 4.2 | Not recorded |
-| OpenAPI spec | 2 | 3 | 5 | 3.2 | Not recorded |
-| Generator + regeneration demo | 3 | 5 | 9 | 5.3 | Not recorded |
-| API tests (generated + rule tests) | 6 | 10 | 16 | 10.3 | Not recorded |
-| Coverage + weakness list | 2 | 3 | 5 | 3.2 | Not recorded |
-| Test plan + traceability | 3 | 4 | 6 | 4.2 | Not recorded |
-| Defects, RCA, Pareto | 3 | 5 | 8 | 5.2 | Not recorded |
-| Weekly reports (x4) | 2 | 3 | 4 | 3.0 | Not recorded |
-| Own use cases + Playwright | 4 | 6 | 10 | 6.3 | Not recorded |
-| **Total** | **27** | **43** | **70** | **44.8** | Not recorded |
+| Read code and write test basis | 2 | 4 | 7 | 4.2 | — |
+| OpenAPI spec | 2 | 3 | 5 | 3.2 | — |
+| Generator + regeneration demo | 3 | 5 | 9 | 5.3 | — |
+| API tests (generated + rule tests) | 6 | 10 | 16 | 10.3 | — |
+| Coverage + weakness list | 2 | 3 | 5 | 3.2 | — |
+| Test plan + traceability | 3 | 4 | 6 | 4.2 | — |
+| Defects, RCA, Pareto | 3 | 5 | 8 | 5.2 | — |
+| Weekly reports (x4) | 2 | 3 | 4 | 3.0 | — |
+| Own use cases + Playwright | 4 | 6 | 10 | 6.3 | — |
+| **Total** | **27** | **43** | **70** | **44.8** | **15–18 (retrospective)** |
 
-The project chat documents work on the API spec, generator, test documentation, and local setup. It shows message dates, with no session durations. Actual effort and variance were not calculated. The total estimate uses the three-point formula on the unrounded totals.
+The project chat documents work on the API spec, generator, test documentation, and local setup. Retrospective effort reported by Umm-e-Sulaim: Wednesday 5 hours, Thursday 4–5 hours, Friday 4–5 hours, and Sunday 2–3 hours. Total reported effort: 15–18 hours, which is 26.8–29.8 hours below the 44.8-hour plan. These recollections are by day. The total estimate uses the three-point formula on the unrounded totals.
 
 ## 12. Change log
 | Version | Date | Change |
