@@ -1,15 +1,16 @@
 # Test Plan - Django Library, Orders module (Borrow and Return)
 Owner of this document: Umm-e-Sulaim Rana (24i-3062). Version 1.0 - update at the end of every phase (see Change log).
-System: https://github.com/Arezzon/Library-Django (MIT). Baseline commit: *(paste Maha's `git rev-parse HEAD` here)*.
+System: https://github.com/Arezzon/Library-Django (MIT). Baseline commit: `41387855b3154761925b4eb8a00660e7e661a5c8` (upstream baseline cited in the team test basis).
 
 ## 1. Scope
-**In scope:** Workflow 1 *Borrow a book* (librarian lends: `POST /api/v1/order/`, web `/order/lend/`, reservation issue `POST /api/v1/reservation/{id}/issue/`) and workflow 2 *Return a book* (`PATCH /api/v1/order/{id}/` setting `end_at`, web `/order/close/{id}/`). **Shared record:** the book's `available_count` (= copies - open loans - active reservations).
-**Out of scope:** AI assistant, recommendations, ratings, analytics/Celery, user registration, admin site, book search. Reservation cancel/expiry is used only as set-up.
+**In scope:** Workflow 1 *Lend a book* (librarian lends: `POST /api/v1/order/`, web `/order/lend/`) and workflow 2 *Return a book* (`PATCH /api/v1/order/{id}/` setting `end_at`, web `/order/close/{id}/`). **Shared record:** the book's `available_count` (= copies - open loans - active reservations).
+**Out of scope:** AI assistant, recommendations, ratings, analytics/Celery, user registration, admin site, book search. Reservation issuance and UC-05 are supplementary checks outside the two core workflows. Reservation expiry is outside this plan.
 **Roles:** Reader (reader@, alice@, bob@library.com) and Librarian (librarian@library.com).
 
 ## 2. Test basis (requirements, rules)
 Source: `order/models.py`, `order/services.py`, `order/api_views.py`, `order/serializers.py`, README; assumptions are listed in 2.3.
-### 2.1 Functional requirements (traceability in traceability.csv)
+### 2.1 Functional requirements
+The FR-B and FR-R IDs below identify API test-plan requirements. `traceability.csv` maps them to the shared TB-FR IDs where applicable and describes partial coverage. Its original `business_rule` column records the previous local numbering. Use `team_business_rule` for the shared rules.
 | ID | Requirement |
 |---|---|
 | FR-B1 | A librarian can lend an available book to a reader; the loan is open and keeps its due date. |
@@ -30,11 +31,12 @@ Source: `order/models.py`, `order/services.py`, `order/api_views.py`, `order/ser
 ### 2.2 Business rules
 | ID | Rule | Kind |
 |---|---|---|
-| BR1 | A loan starts only if available copies >= 1. | Boundary / limit |
-| BR2 | A loan is refused if (A) the reader has an overdue loan OR (B) the reader already holds the same book. Checked in that order. | Decision, 2 Boolean conditions |
-| BR3 | A loan moves open -> returned by setting `end_at`; returned -> open (reopen) only when a copy is free. | State change |
-| BR4 | Only librarians start/change/delete loans; readers read only their own. | Role / permission |
-Extra limit: loan period 1 to 30 days when a reservation is issued (and on the desk form).
+| BR1 | Web lending and reservation-issue forms accept integer loan durations of 1 to 30 days (default 14). Applying the same limit to the loan API is assumption A1. | Boundary / limit |
+| BR2 | A loan starts only if at least one copy is available. | Boundary / limit |
+| BR3 | An overdue loan blocks lending when it is both open and past due. | Decision, 2 Boolean conditions |
+| BR4 | Recording a return closes the loan. Recording it again in the return workflow changes nothing. Reopening needs a free copy. | State change |
+| BR5 | A reader cannot have two open loans of the same book. | Decision |
+Role permissions are covered by the functional requirements and access tests.
 ### 2.3 Justified assumptions
 - A1: The API field `plated_end_at` (planned return) has no stated limit in the code; the desk form limits the period to 1-30 days. We assume the **API should enforce the same** (weakness tests W1, W2).
 - A2: "Returned twice" is assumed harmless (idempotent). Verified in code: second `PATCH` does not change copies.
@@ -44,8 +46,8 @@ Extra limit: loan period 1 to 30 days when a reservation is issued (and on the d
 Risk scores come from Hafsa's risk register (L x I, 1-5). Until it is merged, this is my working mapping:
 | Risk level | Areas | Technique and depth at API level |
 |---|---|---|
-| High (>= 15) | BR1 availability, BR2 overdue/duplicate, concurrent duplicate borrow | EP + 3-point BVA, decision table (4 combos), concurrency test, read-back after success and rejection |
-| Medium (8-14) | BR3 state change, BR4 roles, days limit 1-30 | State-transition tests (allowed + disallowed), role matrix, EP + 3-point BVA from generator |
+| High (>= 15) | BR2 availability, BR3 overdue, BR5 duplicate loans, concurrent duplicate borrow | EP + 3-point BVA, decision table (4 combos), concurrency test, read-back after success and rejection |
+| Medium (8-14) | BR4 state change, role permissions, BR1 days limit 1-30 | State-transition tests (allowed + disallowed), role matrix, EP + 3-point BVA from generator |
 | Low (<= 7) | Error-message wording, list endpoints | Single happy-path check |
 Techniques: EP, BVA (3-point), decision table, state transition, error guessing (weakness tests), concurrency.
 
