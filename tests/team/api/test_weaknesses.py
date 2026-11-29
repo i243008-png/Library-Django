@@ -8,21 +8,21 @@ from datetime import datetime, timedelta, timezone
 
 
 @pytest.mark.weakness
-@pytest.mark.xfail(reason="W1: API accepts a due date in the past (loan is overdue at birth)", strict=False)
+@pytest.mark.xfail(reason="W1: API accepts a due date in the past (loan is overdue at birth)", strict=True)
 def test_w1_due_date_in_the_past_is_rejected(world):
     book = world.book(2)
     assert world.lend("bob", book, due=past(5)).status_code == 400
 
 
 @pytest.mark.weakness
-@pytest.mark.xfail(reason="W2: API has no maximum loan period (desk form limits it to 30 days)", strict=False)
+@pytest.mark.xfail(reason="W2: API has no maximum loan period (desk form limits it to 30 days)", strict=True)
 def test_w2_due_date_years_away_is_rejected(world):
     book = world.book(2)
     assert world.lend("bob", book, due=future(365 * 5)).status_code == 400
 
 
 @pytest.mark.weakness
-@pytest.mark.xfail(reason="W3: a return time before the loan was created is accepted", strict=False)
+@pytest.mark.xfail(reason="W3: a return time before the loan was created is accepted", strict=True)
 def test_w3_return_before_loan_start_is_rejected(world):
     book = world.book(2)
     loan = body(world.lend("bob", book))["id"]
@@ -31,7 +31,7 @@ def test_w3_return_before_loan_start_is_rejected(world):
 
 
 @pytest.mark.weakness
-@pytest.mark.xfail(reason="W4: reopen with no copy answers 400 {book:...}, lending answers 409 {code}", strict=False)
+@pytest.mark.xfail(reason="W4: reopen with no copy answers 400 {book:...}, lending answers 409 {code}", strict=True)
 def test_w4_reopen_refusal_uses_the_same_error_style_as_lending(world):
     book = world.book(1)
     first = body(world.lend("bob", book))["id"]

@@ -1,5 +1,5 @@
-pytest>=8.0
-requests>=2.31
-PyYAML>=6.0
-matplotlib>=3.8
-pytest-html>=4.1
+pytest==9.2.0
+requests==2.34.2
+PyYAML==6.0.4
+matplotlib==3.11.2
+pytest-html==4.2.0
