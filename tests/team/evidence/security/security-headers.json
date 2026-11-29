@@ -1,0 +1,11 @@
+{
+  "run": "2026-11-28T17:51:31.990Z",
+  "url": "/authentication/login/",
+  "headers": {
+    "x-content-type-options": "nosniff",
+    "x-frame-options": "DENY",
+    "content-security-policy": null,
+    "strict-transport-security": null,
+    "referrer-policy": "same-origin"
+  }
+}

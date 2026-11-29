@@ -30,8 +30,8 @@ Fill in from the machine that produced the evidence. Re-run if a tool is upgrade
 | Playwright | `npx playwright --version` | 1.65.1 |
 | Lighthouse | `npx lighthouse --version` | 12.8.2 |
 | axe-core / @axe-core/playwright | `npm ls axe-core @axe-core/playwright` | `<fill>` |
-| OWASP ZAP | (About dialog or `zap.sh -version`) | `<fill>` |
-| pip-audit | `pip-audit --version` | `<fill>` |
+| OWASP ZAP | (About dialog or `zap.sh -version`) | 2.17.0 |
+| pip-audit | `pip-audit --version` | 2.10.1 |
 | k6 | `k6 version` | `<fill>` |
 
 ## 3. Install, start, seed, reset

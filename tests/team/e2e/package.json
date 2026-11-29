@@ -1,0 +1,17 @@
+{
+  "name": "library-django-team-e2e",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Playwright use case tests for the SQE final project (Area 3)",
+  "scripts": {
+    "reset": "powershell -ExecutionPolicy Bypass -File ../baseline/reset.ps1",
+    "test": "playwright test --project=e2e",
+    "a11y": "playwright test --project=a11y", "security": "playwright test --project=security",
+    "report": "playwright show-report"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.14.0",
+    "@playwright/test": "1.65.1",
+    "@types/node": "^26.6.6"
+  }
+}
