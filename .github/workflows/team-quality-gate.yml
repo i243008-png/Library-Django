@@ -1,0 +1,199 @@
+# Team quality gate for the Orders module (Area 1, SE3002 SQE).
+# Blocks a merge when team tests fail, in-scope loan code loses coverage,
+# or the mutation score drops under the threshold. UNTESTED DRAFT until it has
+# run once on a throw-away branch (see the steps Hafsa was given).
+name: Team quality gate
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: ["ci/**"]   # throw-away branches used to test this file
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  PYTHON_VERSION: "3.12"
+  # Measured 98.09% (205 of 209 mutants killed); 4 survivors are equivalent mutants.
+  # 95% leaves a small margin and still fails if tests get weaker.
+  MUTATION_MIN: "95"
+  SECRET_KEY: ci-only-not-a-secret
+  DEBUG: "False"
+  DB_ENGINE: django.db.backends.postgresql_psycopg2
+  DB_NAME: library_db
+  DB_USER: postgres
+  DB_PASSWORD: ci-only-not-a-secret
+  DB_HOST: localhost
+  DB_PORT: "5432"
+  CELERY_BROKER_URL: redis://localhost:6379/0
+
+jobs:
+  tests:
+    name: Tests and coverage
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    services:
+      db:
+        image: pgvector/pgvector:0.8.7-pg18
+        env:
+          POSTGRES_DB: library_db
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: ci-only-not-a-secret
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U postgres -d library_db"
+          --health-interval 5s --health-timeout 5s --health-retries 10
+      redis:
+        image: redis:8.10.2-alpine
+        ports: ["6379:6379"]
+        options: >-
+          --health-cmd "redis-cli ping"
+          --health-interval 5s --health-timeout 3s --health-retries 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+          cache: pip
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt coverage==7.16.2
+      - name: Collect static files
+        working-directory: library
+        run: python manage.py collectstatic --noinput
+      - name: Run team tests with branch coverage
+        working-directory: library
+        run: |
+          python -m coverage run --branch \
+            --include="*/order/services.py,*/order/models.py,*/order/forms.py" \
+            manage.py test ../tests/team/unit --noinput
+          python -m coverage report -m
+          python -m coverage json -o ../coverage.json
+      - name: Fail if in-scope loan code is not fully covered
+        run: |
+          python - <<'PY'
+          import json, sys
+          # Loan code only (baseline commit line ranges, same as filter_session.py).
+          SCOPE = {
+              "order/services.py": [(113, 156), (326, 384)],
+              "order/models.py": [(20, 40), (43, 64), (107, 164), (165, 253)],
+              "order/forms.py": [(11, 36)],
+          }
+          def inside(path, line):
+              for name, ranges in SCOPE.items():
+                  if path.replace("\\", "/").endswith(name):
+                      return any(a <= line <= b for a, b in ranges)
+              return False
+          data = json.load(open("coverage.json"))["files"]
+          bad = []
+          for path, info in data.items():
+              bad += [f"{path}: line {n} not run" for n in info["missing_lines"] if inside(path, n)]
+              bad += [f"{path}: branch {a}->{b} not taken"
+                      for a, b in info.get("missing_branches", []) if inside(path, a)]
+          if bad:
+              print("\n".join(bad))
+              sys.exit("In-scope loan code is not fully covered")
+          print("In-scope loan code: 100% statement and branch coverage")
+          PY
+
+  mutation:
+    name: Mutation score (${{ matrix.target }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      matrix:
+        target: [services, models]
+    services:
+      db:
+        image: pgvector/pgvector:0.8.7-pg18
+        env:
+          POSTGRES_DB: library_db
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: ci-only-not-a-secret
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U postgres -d library_db"
+          --health-interval 5s --health-timeout 5s --health-retries 10
+      redis:
+        image: redis:8.10.2-alpine
+        ports: ["6379:6379"]
+        options: >-
+          --health-cmd "redis-cli ping"
+          --health-interval 5s --health-timeout 3s --health-retries 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+          cache: pip
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt cosmic-ray==8.9.0
+      - name: Make the repository appear as /app
+        # The Cosmic Ray configs use /app/tests/... exactly as inside Docker.
+        run: sudo ln -s "$GITHUB_WORKSPACE" /app
+      - name: Collect static files
+        working-directory: library
+        run: python manage.py collectstatic --noinput
+      - name: Register the team's two operators
+        run: python /app/tests/team/mutation/install_team_operators.py
+      - name: Prepare the mutation copy
+        run: cp -r /app/library /tmp/mutlib
+      - name: Baseline (tests must pass before mutating)
+        working-directory: /tmp/mutlib
+        run: cosmic-ray baseline /app/tests/team/mutation/cr_${{ matrix.target }}.toml
+      - name: Create session and keep only the rule code
+        working-directory: /tmp/mutlib
+        run: |
+          cosmic-ray init /app/tests/team/mutation/cr_${{ matrix.target }}.toml /tmp/${{ matrix.target }}.sqlite
+          python /app/tests/team/mutation/filter_session.py /tmp/${{ matrix.target }}.sqlite
+      - name: Run mutants
+        working-directory: /tmp/mutlib
+        run: cosmic-ray exec /app/tests/team/mutation/cr_${{ matrix.target }}.toml /tmp/${{ matrix.target }}.sqlite
+      - name: Check the mutation score
+        run: |
+          cr-report /tmp/${{ matrix.target }}.sqlite --show-diff --surviving-only > survivors.txt || true
+          rate=$(cr-rate /tmp/${{ matrix.target }}.sqlite | tail -n 1 | awk '{print $1}')
+          echo "Survival rate: $rate %"
+          python - "$rate" "$MUTATION_MIN" <<'PY'
+          import sys
+          survival, minimum = float(sys.argv[1]), float(sys.argv[2])
+          score = 100 - survival
+          print(f"Mutation score: {score:.2f}% (required: {minimum}%)")
+          sys.exit(0 if score >= minimum else "Mutation score below threshold")
+          PY
+      - name: Keep survivors and session
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: mutation-${{ matrix.target }}
+          path: |
+            survivors.txt
+            /tmp/${{ matrix.target }}.sqlite
+
+  sonar:
+    name: SonarQube quality gate
+    # A GitHub runner cannot reach SonarQube on a laptop. This job runs only when the
+    # team sets repository variable SONAR_ENABLED=true and secrets SONAR_HOST_URL and
+    # SONAR_TOKEN for a SonarQube server reachable from the internet. Say so in the report.
+    if: ${{ vars.SONAR_ENABLED == 'true' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: SonarSource/sonarqube-scan-action@v5
+        env:
+          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+          SONAR_HOST_URL: ${{ secrets.SONAR_HOST_URL }}
+        with:
+          args: >
+            -Dsonar.projectKey=library-django
+            -Dsonar.sources=library
+            -Dsonar.qualitygate.wait=true
