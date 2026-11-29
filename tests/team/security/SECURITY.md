@@ -79,8 +79,8 @@ Evidence: `tests/team/evidence/security/pip-audit.txt` and `pip-audit.json`.
 
 ## 5. Dynamic scan (OWASP ZAP baseline)
 
-ZAP `<fill: version from zap-report.html>`, baseline scan (passive: it crawls and inspects the
-responses and sends no attacks), run on `<fill: date from zap-report.html>` against
+ZAP 2.17.0, baseline scan (passive: it crawls and inspects the
+responses and sends no attacks), run on 2026-11-29 against
 `http://host.docker.internal:8000`, **not signed in**, from a clean baseline:
 
     docker run --rm -v "%cd%\tests\team\evidence\security:/zap/wrk:rw" ghcr.io/zaproxy/zaproxy:stable zap-baseline.py -t http://host.docker.internal:8000 -r zap-report.html -J zap-report.json
@@ -95,32 +95,33 @@ pages were not scanned.
 
 Result: 0 failures, 10 warnings, 58 rules passed.
 
-| ZAP alert | Count | Where | Assessment |
+| ZAP alert (ZAP's own risk rating) | Count | Where | Assessment |
 | --- | --- | --- | --- |
-| Content Security Policy (CSP) Header Not Set | 5 | Sign-in, register, root, 404 pages | SEC-01 |
-| Cross-Domain JavaScript Source File Inclusion | 4 | Sign-in, register, root | SEC-03 |
-| Sub Resource Integrity Attribute Missing | 5 | Sign-in, register, root | SEC-03 |
-| Cookie No HttpOnly Flag | 5 | Sign-in, register, root | SEC-04 |
-| User Controllable HTML Element Attribute (Potential XSS) | 6 | Register page | SEC-05 |
-| Permissions Policy Header Not Set | 5 | Sign-in, register, root, 404 pages | SEC-06 |
-| Cross-Origin-Embedder-Policy Header Missing or Invalid | 8 | Sign-in, register, root | SEC-06 |
-| Non-Storable Content | 8 | Redirects and pages | Informational: the pages are not cached, which suits sign-in pages. No action. |
-| Authentication Request Identified | 1 | Sign-in | Informational: ZAP found the sign-in form. Not a weakness. |
-| Session Management Response Identified | 6 | Sign-in, register, root | Informational: ZAP found the session cookie. Not a weakness. |
+| Content Security Policy (CSP) Header Not Set (Medium) | 5 | Sign-in, register, root, 404 pages | SEC-01 |
+| Sub Resource Integrity Attribute Missing (Medium) | 5 | Sign-in, register, root | SEC-03 |
+| Cross-Domain JavaScript Source File Inclusion (Low) | 4 | Sign-in, register, root | SEC-03 |
+| Cookie No HttpOnly Flag (Low) | 5 | Sign-in, register, root | SEC-04 |
+| Permissions Policy Header Not Set (Low) | 5 | Sign-in, register, root, 404 pages | SEC-06 |
+| Cross-Origin-Embedder-Policy Header Missing or Invalid (Low) | 4 | Sign-in, register, root | SEC-06 |
+| Cross-Origin-Resource-Policy Header Missing or Invalid (Low) | 4 | Sign-in, register, root | SEC-06 |
+| User Controllable HTML Element Attribute, Potential XSS (Informational) | 6 | Register page (all six form fields) | SEC-05 |
+| Non-Storable Content (Informational) | 3 | Redirects and pages | Informational. No action. |
+| Storable and Cacheable Content (Informational) | 5 | Pages | Informational. No action. |
+| Authentication Request Identified (Informational) | 1 | Sign-in | ZAP found the sign-in form. Not a weakness. |
+| Session Management Response Identified (Informational) | 6 | Sign-in, register, root | ZAP found the session cookie. Not a weakness. |
 
-Evidence: `tests/team/evidence/security/zap-report.html` and `zap-report.json`. The ZAP risk rating of
-each alert is in the report.
+Evidence: `tests/team/evidence/security/zap-report.html` and `zap-report.json`. The risk ratings above are the ones in the report.
 
 ## 6. Findings
 
 | ID | Where | Observation | Standard | Severity | Root cause | Outcome and linked risk |
 | --- | --- | --- | --- | --- | --- | --- |
-| SEC-01 | All pages (sign-in page measured; confirmed by ZAP on sign-in, register and 404 pages) | No Content-Security-Policy header is sent. | OWASP Top 10 A05 Security Misconfiguration | Low | The header is not configured in the app. The pages load Tailwind from cdn.tailwindcss.com, which a policy would have to allow. | Observation, defence in depth. No linked risk in the register. |
+| SEC-01 | All pages (sign-in page measured; confirmed by ZAP on sign-in, register and 404 pages) | No Content-Security-Policy header is sent. ZAP rates it Medium. | OWASP Top 10 A05 Security Misconfiguration | Low | The header is not configured in the app. The pages load Tailwind from cdn.tailwindcss.com, which a policy would have to allow. We rate it Low, not Medium: the header is a second layer of defence, and ZAP reported no injection alert apart from the informational hint in SEC-05. | Open. Defence in depth. No linked risk in the register. |
 | SEC-02 | All pages (sign-in page measured) | No Strict-Transport-Security header is sent. | OWASP Top 10 A05 Security Misconfiguration | Informational | The stack is tested over HTTP on localhost, where the header does not apply. | Only meaningful over HTTPS. The deployed setup was not tested. No linked risk. |
-| SEC-03 | Base template (all pages) | The pages load a script from another domain (the Tailwind CDN) without an integrity attribute, so a changed or compromised file would run on every page. The browser console also warns that this CDN script is not meant for production. | OWASP Top 10 A08 Software and Data Integrity Failures | Low | Tailwind is loaded as a CDN script in the template, with no pinned file and no integrity attribute. | Open. Possible fix: build the styles into a local file, or pin the script with an integrity attribute. |
-| SEC-04 | Sign-in, register, root | ZAP reports a cookie without the HttpOnly flag: csrftoken. | OWASP Top 10 A05 Security Misconfiguration | Low | settings.py does not set CSRF_COOKIE_HTTPONLY, so Django's default (False) applies. The session cookie is not reported. | Framework default, not changed. The app's script takes the CSRF token from a form field, so turning the flag on would probably be possible; not tested. No linked risk. |
-| SEC-05 | Register page | ZAP reports possible user-controlled HTML attributes (passive hint, 6 hits). | OWASP Top 10 A03 Injection | Informational | Not a vulnerability: Django escapes the output of template variables. | Checked by hand on `<fill: date>`: the input "><b>x came back escaped (&quot;&gt;&lt;b&gt;x) and no markup was rendered. ZAP's passive hint is a false positive. No linked risk. |
-| SEC-06 | All pages | No Permissions-Policy header and no Cross-Origin-Embedder-Policy header are sent. | OWASP Top 10 A05 Security Misconfiguration | Informational | The headers are not configured in the app. | Defence in depth. No linked risk. |
+| SEC-03 | Base template (all pages) | The pages load a script from another domain (the Tailwind CDN) without an integrity attribute, so a changed or compromised file would run on every page, including librarian sessions. ZAP rates the missing integrity attribute Medium. The browser console also warns that this CDN script is not meant for production. | OWASP Top 10 A08 Software and Data Integrity Failures | Medium | Tailwind is loaded as a CDN script in the template, with no pinned file and no integrity attribute. | Open. Possible fix: build the styles into a local file, or pin the script with an integrity attribute. |
+| SEC-04 | Sign-in, register, root | ZAP reports a cookie without the HttpOnly flag: csrftoken. ZAP rates it Low. | OWASP Top 10 A05 Security Misconfiguration | Low | settings.py does not set CSRF_COOKIE_HTTPONLY, so Django's default (False) applies. The session cookie is not reported. | Framework default, not changed. The app's script takes the CSRF token from a form field, so turning the flag on would probably be possible; not tested. No linked risk. |
+| SEC-05 | Register page | ZAP reports possible user-controlled HTML attributes (passive hint, 6 hits: first name, middle name, last name, email, password, confirm password). ZAP rates it Informational. | OWASP Top 10 A03 Injection | Informational | Not a vulnerability: Django escapes the output of template variables. | Checked by hand on `<fill: date>`: the input "><b>x came back escaped (&quot;&gt;&lt;b&gt;x) and no markup was rendered. ZAP's passive hint is a false positive. No linked risk. |
+| SEC-06 | All pages | No Permissions-Policy, Cross-Origin-Embedder-Policy or Cross-Origin-Resource-Policy header is sent. ZAP rates each Low. | OWASP Top 10 A05 Security Misconfiguration | Low | The headers are not configured in the app. | Defence in depth. No linked risk. |
 | SEC-07 | GET /api/v1/version/ | The endpoint answers anyone, without signing in. | OWASP Top 10 A05 Security Misconfiguration | Informational | By design: the code states that the commit hash of a public repository is not sensitive, and the health check needs it. | Accepted exposure. |
 
 Related integrity findings from the test basis (`TEST_BASIS.md`, section 5.2), logged as GitHub
@@ -143,3 +144,4 @@ the overdue check (V6). Issues: `<fill: issue numbers>`.
 - The stack runs in local development mode over HTTP with `DEBUG=True`. Results about headers
   (HSTS) and cookies (Secure flag) describe this setup, not a deployed one.
 - pip-audit covers Python packages only, on the run date.
+- Severity is our judgement. Where it differs from ZAP's own rating, the finding says why.
