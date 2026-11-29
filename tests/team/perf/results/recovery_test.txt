@@ -1,0 +1,90 @@
+Found 1 test(s).
+Creating test database for alias 'default' ('test_library_db')...
+Operations to perform:
+  Synchronize unmigrated apps: ai, drf_spectacular, messages, rest_framework, staticfiles
+  Apply all migrations: admin, audit, auth, authentication, author, book, contenttypes, events, order, sessions
+Synchronizing apps without migrations:
+  Creating tables...
+    Running deferred SQL...
+Running migrations:
+  Applying contenttypes.0001_initial... OK
+  Applying authentication.0001_initial... OK
+  Applying admin.0001_initial... OK
+  Applying admin.0002_logentry_remove_auto_add... OK
+  Applying admin.0003_logentry_add_action_flag_choices... OK
+  Applying audit.0001_initial... OK
+  Applying contenttypes.0002_remove_content_type_name... OK
+  Applying auth.0001_initial... OK
+  Applying auth.0002_alter_permission_name_max_length... OK
+  Applying auth.0003_alter_user_email_max_length... OK
+  Applying auth.0004_alter_user_username_opts... OK
+  Applying auth.0005_alter_user_last_login_null... OK
+  Applying auth.0006_require_contenttypes_0002... OK
+  Applying auth.0007_alter_validators_add_error_messages... OK
+  Applying auth.0008_alter_user_username_max_length... OK
+  Applying auth.0009_alter_user_last_name_max_length... OK
+  Applying auth.0010_alter_group_name_max_length... OK
+  Applying auth.0011_update_proxy_permissions... OK
+  Applying auth.0012_alter_user_first_name_max_length... OK
+  Applying authentication.0002_customuser_created_at_customuser_email_and_more... OK
+  Applying authentication.0003_alter_customuser_role... OK
+  Applying authentication.0004_alter_customuser_created_at... OK
+  Applying authentication.0005_alter_customuser_role... OK
+  Applying book.0001_initial... OK
+  Applying book.0002_book_count_book_description_book_name_alter_book_id... OK
+  Applying author.0001_initial... OK
+  Applying author.0002_author_books_author_name_author_patronymic_and_more... OK
+  Applying book.0003_bookembedding... OK
+  Applying book.0004_alter_bookembedding_vector... OK
+  Applying book.0005_alter_book_count... OK
+  Applying book.0006_booklike_favoritebook... OK
+  Applying book.0007_book_rating... OK
+  Applying book.0008_require_book_name... OK
+  Applying events.0001_initial... OK
+  Applying order.0001_initial... OK
+  Applying order.0002_order_book_order_created_at_order_end_at_and_more... OK
+  Applying order.0003_alter_order_id... OK
+  Applying order.0004_reservation... OK
+  Applying order.0005_keep_records_of_deleted_readers... OK
+  Applying order.0006_reservation_settings... OK
+  Applying sessions.0001_initial... OK
+System check identified no issues (0 silenced).
+test_failed_lend_leaves_nothing_and_retry_creates_exactly_one_loan (order.test_team_recovery.LendRecoveryTest.test_failed_lend_leaves_nothing_and_retry_creates_exactly_one_loan) ... 2026-11-29T17:42:59.393Z ERROR web 827887ee6e414d03923d3ee178bd8a9b django.request: Internal Server Error: /order/lend/
+2026-11-29T17:42:59.393Z ERROR web 827887ee6e414d03923d3ee178bd8a9b | Traceback (most recent call last):
+2026-11-29T17:42:59.393Z ERROR web 827887ee6e414d03923d3ee178bd8a9b |   File "/usr/local/lib/python3.12/site-packages/django/core/handlers/exception.py", line 55, in inner
+2026-11-29T17:42:59.393Z ERROR web 827887ee6e414d03923d3ee178bd8a9b |     response = get_response(request)
+2026-11-29T17:42:59.393Z ERROR web 827887ee6e414d03923d3ee178bd8a9b |                ^^^^^^^^^^^^^^^^^^^^^
+2026-11-29T17:42:59.393Z ERROR web 827887ee6e414d03923d3ee178bd8a9b |   File "/usr/local/lib/python3.12/site-packages/django/core/handlers/base.py", line 197, in _get_response
+2026-11-29T17:42:59.393Z ERROR web 827887ee6e414d03923d3ee178bd8a9b |     response = wrapped_callback(request, *callback_args, **callback_kwargs)
+2026-11-29T17:42:59.393Z ERROR web 827887ee6e414d03923d3ee178bd8a9b |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-11-29T17:42:59.393Z ERROR web 827887ee6e414d03923d3ee178bd8a9b |   File "/app/library/authentication/decorators.py", line 44, in _wrapped_view
+2026-11-29T17:42:59.393Z ERROR web 827887ee6e414d03923d3ee178bd8a9b |     return view_func(request, *args, **kwargs)
+2026-11-29T17:42:59.393Z ERROR web 827887ee6e414d03923d3ee178bd8a9b |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-11-29T17:42:59.393Z ERROR web 827887ee6e414d03923d3ee178bd8a9b |   File "/app/library/order/views.py", line 89, in order_lend
+2026-11-29T17:42:59.393Z ERROR web 827887ee6e414d03923d3ee178bd8a9b |     loan = services.lend(
+2026-11-29T17:42:59.393Z ERROR web 827887ee6e414d03923d3ee178bd8a9b |            ^^^^^^^^^^^^^^
+2026-11-29T17:42:59.393Z ERROR web 827887ee6e414d03923d3ee178bd8a9b |   File "/app/library/order/services.py", line 382, in lend
+2026-11-29T17:42:59.393Z ERROR web 827887ee6e414d03923d3ee178bd8a9b |     return start_loan(reader, book, due or now + timedelta(days=days), held, now)
+2026-11-29T17:42:59.393Z ERROR web 827887ee6e414d03923d3ee178bd8a9b |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-11-29T17:42:59.393Z ERROR web 827887ee6e414d03923d3ee178bd8a9b |   File "/app/library/order/services.py", line 335, in start_loan
+2026-11-29T17:42:59.393Z ERROR web 827887ee6e414d03923d3ee178bd8a9b |     loan.save()
+2026-11-29T17:42:59.393Z ERROR web 827887ee6e414d03923d3ee178bd8a9b |   File "/app/library/order/models.py", line 162, in save
+2026-11-29T17:42:59.393Z ERROR web 827887ee6e414d03923d3ee178bd8a9b |     self._audit_changes(previous, book_id, user_id, end_at)
+2026-11-29T17:42:59.393Z ERROR web 827887ee6e414d03923d3ee178bd8a9b |   File "/app/library/order/models.py", line 177, in _audit_changes
+2026-11-29T17:42:59.393Z ERROR web 827887ee6e414d03923d3ee178bd8a9b |     record("loan_started", "loan", self.pk, label, {}, after)
+2026-11-29T17:42:59.393Z ERROR web 827887ee6e414d03923d3ee178bd8a9b |   File "/usr/local/lib/python3.12/unittest/mock.py", line 1139, in __call__
+2026-11-29T17:42:59.393Z ERROR web 827887ee6e414d03923d3ee178bd8a9b |     return self._mock_call(*args, **kwargs)
+2026-11-29T17:42:59.393Z ERROR web 827887ee6e414d03923d3ee178bd8a9b |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-11-29T17:42:59.393Z ERROR web 827887ee6e414d03923d3ee178bd8a9b |   File "/usr/local/lib/python3.12/unittest/mock.py", line 1143, in _mock_call
+2026-11-29T17:42:59.393Z ERROR web 827887ee6e414d03923d3ee178bd8a9b |     return self._execute_mock_call(*args, **kwargs)
+2026-11-29T17:42:59.393Z ERROR web 827887ee6e414d03923d3ee178bd8a9b |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-11-29T17:42:59.393Z ERROR web 827887ee6e414d03923d3ee178bd8a9b |   File "/usr/local/lib/python3.12/unittest/mock.py", line 1198, in _execute_mock_call
+2026-11-29T17:42:59.393Z ERROR web 827887ee6e414d03923d3ee178bd8a9b |     raise effect
+2026-11-29T17:42:59.393Z ERROR web 827887ee6e414d03923d3ee178bd8a9b | django.db.utils.OperationalError: audit store unavailable
+ok
+
+----------------------------------------------------------------------
+Ran 1 test in 6.434s
+
+OK
+Destroying test database for alias 'default' ('test_library_db')...
