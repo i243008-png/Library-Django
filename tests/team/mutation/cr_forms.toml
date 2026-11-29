@@ -1,0 +1,10 @@
+# Cosmic Ray settings for order/forms.py (Area 1, Hafsa)
+# Run from /tmp/mutlib, a copy of library/ inside the container.
+[cosmic-ray]
+module-path = "order/forms.py"
+timeout = 600.0
+excluded-modules = []
+test-command = "python manage.py test /app/tests/team/unit --keepdb --failfast --noinput"
+
+[cosmic-ray.distributor]
+name = "local"

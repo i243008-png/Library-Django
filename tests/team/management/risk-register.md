@@ -107,7 +107,7 @@ ID	Rule	Linked to	Target	Where the value comes from
 
 E1	Branch coverage of the in-scope loan code	R1, R4	100%, every uncovered line justified	Coverage report
 
-E2	Mutation score on the rule code	R1, R2, R5	Leave the number blank for now	Cosmic Ray (cr-rate)
+E2	Mutation score on the rule code	R1, R2, R5	At least 95%. Measured 98.09% (205 of 209 mutants killed: services 97.56%, models 98.43%). The 4 survivors are equivalent mutants, justified in the mutation analysis. The 3-point margin allows for equivalent mutants that cannot be killed	Cosmic Ray (cr-rate)
 
 E3	Open critical or high defects in lend and return	R1, R3, R5	0	GitHub Issues
 
