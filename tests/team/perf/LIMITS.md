@@ -51,16 +51,23 @@ unexpected.
   before testing and the runs will be reported against it, pass or fail.
 
 ## Environment
-- OS: Windows 11 Pro
-- CPU / RAM: Intel Core i7-10610U @ 1.80 GHz, 16 GB (16,157 MB)
-- Python / Django: 3.13.9 / 5.2.8
-- Stack: Docker containers: web (gunicorn, port 8000, image library-django:dev),
-  PostgreSQL 18 (pgvector/pgvector:0.8.7-pg18), Redis 8.10.2, Celery worker
-- Gunicorn workers: [FILL: number of workers]
-- Image built from: [FILL: image ID from `docker image ls library-django`]
+## Environment
+- Host OS: Windows 11 Pro
+- Host CPU / RAM: Intel Core i7-10610U @ 1.80 GHz, 16 GB (16,157 MB)
+- Application: upstream image ghcr.io/arezzon/library-django:main, image ID
+  30cb89b78f84 (sha256:30cb89b78f84233e7ea025bf9b76722a24c0d0c89387dbdeb103cfaa39d781a3),
+  created 2026-11-16, MIT licence. Its revision label is upstream commit
+  41387855b3154761925b4eb8a00660e7e661a5c8, which is the baseline recorded in
+  TEST_BASIS_DRAFT.md. The working tree (branch maha/performance, from main
+  980ea2624ea7eabbb521b0da599280416d5c6380) has no application-code differences
+  from that baseline (`git diff 41387855.. main -- library` is empty); the
+  commits on top are tests and documentation only.
+- Runtime inside the container: Python 3.12, gunicorn with 1 master and
+  3 worker processes (`docker top`), Django 5.2 [FILL: exact version from container]
+- Stack (Docker Compose): web (gunicorn, port 8000), worker (Celery),
+  PostgreSQL 18 (pgvector/pgvector:0.8.7-pg18), Redis 8.10.2
 - Load generator: Grafana k6 v2.4.0 (commit dd9395906d, go1.26.11,
   windows/amd64), run on the SAME machine as the app and database (a
   limitation: the load generator competes with the server for CPU)
-- Machine state during runs: plugged in, best-performance power mode, other
-  applications closed
-- Baseline branch / commit: maha/performance / 980ea2624ea7eabbb521b0da599280416d5c6380
+- Machine state during runs: plugged in, energy saver off, power mode
+  [FILL: Best performance / Balanced], minikube stopped, other applications closed
