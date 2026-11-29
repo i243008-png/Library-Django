@@ -5,10 +5,8 @@ Status: committed BEFORE any measured k6 run.
 ## Operation under test
 Lend a book to a reader: POST /order/lend/ (view `order_lend`, form fields
 `reader`, `book`, `days`). A successful lend answers with an HTTP 302 redirect
-to the loans list.
-The loan is then closed through `order_close` (route `close/<order_id>/`) only
-to restore the starting data, so every iteration starts from the same state.
-Close requests are tagged separately and excluded from all results.
+to the loans list. Only this request is timed. Sign-in happens once per
+simulated user and is excluded.
 
 ## Workloads
 | Workload | Simulated users | Warm-up (ignored) | Measured | Runs |
@@ -16,10 +14,16 @@ Close requests are tagged separately and excluded from all results.
 | A        | 1               | 10 s              | 60 s     | 2    |
 | B        | 5 at the same time | 10 s           | 60 s     | 2    |
 
-Each user logs in once, then repeats lend -> close -> 1 s think time.
-Each user has its own book and reader, so users never compete for the same
-book row. The database is reset and reseeded before every run.
-Same build, machine and starting data for all four runs.
+Each user signs in once as the librarian, then repeats: lend its own book to a
+different reader, wait 1 s. Each user has its own book (1,000 copies) because
+lend() locks the book row, so users never queue behind each other. Every
+lend uses a fresh reader, so no "reader already holds the book" refusal occurs
+and no return step is needed. Open loans therefore accumulate during a run
+(about 70 per user); the availability check counts them through an indexed
+relation, and this is stated as a limitation. The return operation is not
+load-tested (the brief asks for one operation).
+Same build, machine and starting data for all four runs; the database is reset
+and reseeded before every run.
 
 ## Limits (apply to both workloads)
 | Measure | Limit |
