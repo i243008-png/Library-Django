@@ -61,14 +61,15 @@ R3	A repeated request creates a duplicate loan	3	4	12 Medium	Users double-click 
 
 R4	A return does not release the copy, or a double return damages the count	2	5	10 Medium	Code already guards it (L2). It damages the shared count (I5)	State-transition tests, read-back	test\_closing\_a\_loan\_releases\_the\_copy, test\_changing\_the\_return\_time\_...
 
-R5	The 1 to 30 day loan limit can be bypassed (suspected: only the forms check it)	4	3	12 Medium	The code reading suggests a gap (L4). A wrong due date is not severe (I3)	3-point boundary tests through the API	None yet. Umm-e-Sulaim's API tests
+R5	Loan dates and duration are not validated (1 to 30 day limit, past due dates, return before creation), through the forms and the API	4	3	12 Medium	The code reading suggests a gap (L4). A wrong due date is not severe (I3)	3-point boundary tests through the forms and the API	test\_probe\_a\_planned\_return\_date\_in\_the\_past\_is\_accepted and test\_probe\_a\_return\_time\_before\_the\_loan\_was\_created\_is\_accepted (forms), 3-point form tests in test\_loan\_forms.py, Umm-e-Sulaim's API tests and defects
 
-R6	A reader does librarian actions	2	5	10 Medium	Role checks exist (L2). A security hole (I5)	Access matrix, allowed and denied checks	test\_only\_a\_librarian\_can\_lend (service level), Maha's access checks later
+R6	A reader does librarian actions	2	5	10 Medium	Role checks exist (L2). A security hole (I5)	Access matrix, allowed and denied checks	test\_only\_a\_librarian\_can\_lend (service level), Maha's access matrix, tests/team/evidence/security/access-matrix.md (PR #19: 17 requests for each of 3 roles, 51 checks)
 
 R7	Two lends of the last copy at the same moment	2	5	10 Medium	The code uses locks (L2). It would damage the count (I5)	Repeated runs, lock and race test	One mocked race test, StartLoanRaceTests. Real concurrency not yet tested
 
 R8	Reopening a returned loan when no copy is free	2	4	8 Medium	A rare admin action (L2). Wrong data for one reader (I4)	State-transition tests	test\_reopening\_a\_returned\_loan\_\*
 
+R9	Invalid input causes a server error (500) or a silent change (a decimal book id is truncated)	4	3	12 Medium	Bad input is common (L4). A user cannot finish the task or gets a wrong record (I3)	Equivalence classes with one invalid value per test, status-code checks	Umm-e-Sulaim's invalid-input API tests and defects
 
 2\. Project risks
 ID	What could go wrong	L	I	Score	What we do about it
@@ -89,7 +90,7 @@ L \\ I	1	2	3	4	5
 
 5					
 
-4			R5, P2		
+4			R5, R9, P2		
 
 3			R2	R3, P1	R1
 
@@ -106,7 +107,7 @@ ID	Rule	Linked to	Target	Where the value comes from
 
 E1	Branch coverage of the in-scope loan code	R1, R4	100%, every uncovered line justified	Coverage report
 
-E2	Mutation score on the rule code	R1, R2, R5	Leave the number blank for now	mutmut
+E2	Mutation score on the rule code	R1, R2, R5	Leave the number blank for now	Cosmic Ray (cr-rate)
 
 E3	Open critical or high defects in lend and return	R1, R3, R5	0	GitHub Issues
 
