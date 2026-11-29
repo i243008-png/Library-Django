@@ -51,7 +51,6 @@ unexpected.
   before testing and the runs will be reported against it, pass or fail.
 
 ## Environment
-## Environment
 - Host OS: Windows 11 Pro
 - Host CPU / RAM: Intel Core i7-10610U @ 1.80 GHz, 16 GB (16,157 MB)
 - Application: upstream image ghcr.io/arezzon/library-django:main, image ID
@@ -62,8 +61,8 @@ unexpected.
   980ea2624ea7eabbb521b0da599280416d5c6380) has no application-code differences
   from that baseline (`git diff 41387855.. main -- library` is empty); the
   commits on top are tests and documentation only.
-- Runtime inside the container: Python 3.12, gunicorn with 1 master and
-  3 worker processes (`docker top`), Django 5.2 [FILL: exact version from container]
+- Runtime inside the container: Python 3.12.16, Django 5.2.18, gunicorn with
+  1 master and 3 worker processes (`docker top`)
 - Stack (Docker Compose): web (gunicorn, port 8000), worker (Celery),
   PostgreSQL 18 (pgvector/pgvector:0.8.7-pg18), Redis 8.10.2
 - Load generator: Grafana k6 v2.4.0 (commit dd9395906d, go1.26.11,
@@ -71,3 +70,7 @@ unexpected.
   limitation: the load generator competes with the server for CPU)
 - Machine state during runs: plugged in, energy saver off, power mode
   [FILL: Best performance / Balanced], minikube stopped, other applications closed
+- Reset before every run: same steps as tests/team/baseline/reset.ps1 (down -v,
+  up -d, wait for the API, check_seed.py) on docker-compose.yml, whose image
+  revision label was verified; the seeded data is then extended by
+  tests/team/perf/perf_seed.py (10 readers, 10 books)
