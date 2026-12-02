@@ -1,0 +1,16 @@
+req_id,requirement,business_rule,test_level,tests,status,team_req_id,team_business_rule,mapping_note
+FR-B1,Lend an available book,BR2,API+UI,"test_borrow_create_order[valid cases]; test_br2_decision_table[F-F]; test_borrow_then_return_read_back",Passed,TB-FR-01,BR1,Direct
+FR-B2,Lending reduces available copies,BR1,API,"test_br1_availability_boundary; test_borrow_then_return_read_back",Passed,TB-FR-05,BR2,Direct
+FR-B3,Refuse when no copy available,BR1,API+UI,"test_br1_availability_boundary[0/1/2]; UC-05 EF3",Passed,TB-FR-02,BR2,Direct for lending; UC-05 EF3 is supplementary reservation coverage
+FR-B4,Refuse when reader has overdue loan,BR2,API+UI,"test_br2_decision_table[T-F]; test_br2_decision_table[T-T]; UC-05 EF2",Passed,TB-FR-03,BR3,Direct for lending; UC-05 EF2 is supplementary reservation coverage
+FR-B5,Refuse when reader holds same book,BR2,API+UI,"test_br2_decision_table[F-T]; test_repeat_borrow_creates_one_loan; test_simultaneous_duplicate_borrow_creates_one_loan; UC-05 EF1",Passed,TB-FR-04,BR5,Direct for duplicate loans; UC-05 EF1 checks duplicate reservations
+FR-B6,Only librarians may lend,BR4,API,"test_br4_anonymous_is_refused; test_br4_reader_cannot_lend; test_401_when_not_signed_in; test_403_*",Passed,TB-FR-10,,Lending access and anonymous API access
+FR-B7,Invalid borrow input refused (400),-,API,"test_borrow_create_order[invalid cases]; open defects DEF-01 DEF-02 DEF-03",Failed,,,Supplementary API input validation
+FR-B8,Issue reservation 1-30 days; repeat issue no duplicate,BR1,API+UI,"test_issue_reservation_days[all]; test_repeat_issue_reservation_starts_one_loan; UC-05 AF1 AF2 EF4; open defect DEF-04",Failed,TB-FR-01,BR1,Related only; supplementary reservation issuance coverage
+FR-R1,Return sets end_at and closes loan,BR3,API+UI,"test_br3_open_to_returned; test_return_patch_end_at[return_loan-01]; UC-06 AF1",Passed,TB-FR-06,BR4,Partial; API and Edit cover closure but use a different path from confirmation
+FR-R2,Return increases available copies,BR3,API+UI,"test_br3_open_to_returned; test_borrow_then_return_read_back; UC-06 AF1",Passed,TB-FR-07,BR4,Direct for shared record change
+FR-R3,Repeated return changes nothing more,BR3,API,"test_br3_returned_to_returned_changes_nothing_more",Passed,TB-FR-08,BR4,API analogue; browser message requires the team return workflow evidence
+FR-R4,Reopen only when a copy is free,BR3,API+UI,"test_br3_reopen_allowed_when_a_copy_is_free; test_br3_reopen_refused_when_no_copy_is_free; UC-06 AF2 EF1; low defect DEF-06 (error style only)",Passed,,BR2 + BR4,Reopen rule has no separate team functional requirement ID
+FR-R5,Reader sees only own loans,BR4,API,"test_br4_reader_sees_only_own_loans",Passed,TB-FR-09,,Partial; API visibility only
+FR-R6,Invalid end_at refused (400),-,API,"test_return_patch_end_at[invalid cases]; open defect DEF-05",Failed,,,Supplementary API input validation
+FR-R7,Only librarians change/delete a loan,BR4,API+UI,"test_br4_reader_cannot_return_or_delete; UC-06 EF3",Passed,TB-FR-10,,Partial; reader return access overlaps; Edit and delete are separate checks
